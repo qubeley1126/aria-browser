@@ -1,0 +1,61 @@
+/* Aria navigation chrome — soft circular icons + quiet address field */
+
+QWidget#navBar {
+    background: #f3efe8;
+    border-bottom: 1px solid #d8d2c8;
+}
+
+QToolButton#navButton {
+    background: transparent;
+    border: none;
+    border-radius: 17px;
+    padding: 0;
+    margin: 0;
+    color: #5b6478;
+}
+
+QToolButton#navButton:hover:!disabled {
+    background: #ccfbf1;
+}
+
+QToolButton#navButton:pressed:!disabled {
+    background: #99f6e4;
+}
+
+QToolButton#navButton:disabled {
+    background: transparent;
+}
+
+QToolButton#navButton:focus {
+    outline: none;
+}
+
+QLineEdit#addressBar {
+    background: #faf8f4;
+    border: 1px solid #d8d2c8;
+    border-radius: 18px;
+    padding: 7px 14px;
+    color: #1a1f2e;
+    selection-background-color: #99f6e4;
+    selection-color: #1a1f2e;
+}
+
+QLineEdit#addressBar:focus {
+    border: 1px solid #0f766e;
+    background: #ffffff;
+}
+
+QProgressBar#loadProgress {
+    background: transparent;
+    border: none;
+}
+
+QProgressBar#loadProgress::chunk {
+    background: #0f766e;
+}
+
+QStatusBar {
+    background: #f3efe8;
+    border-top: 1px solid #d8d2c8;
+    color: #5b6478;
+}

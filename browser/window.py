@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PySide6.QtCore import QUrl, Qt, Slot
+from PySide6.QtCore import QSize, QUrl, Qt, Slot
 from PySide6.QtGui import QAction, QKeySequence
 from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile, QWebEngineSettings
 from PySide6.QtWebEngineWidgets import QWebEngineView
@@ -20,7 +20,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from browser.icons import make_icon
+
 HOME_HTML = Path(__file__).with_name("home.html")
+CHROME_QSS = Path(__file__).with_name("chrome.qss")
 
 
 def home_url() -> QUrl:
@@ -46,31 +49,42 @@ class BrowserWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle("Aria")
         self.resize(1180, 780)
+        self.setStyleSheet(CHROME_QSS.read_text(encoding="utf-8"))
+
+        self._loading = False
+        self._icon_reload = make_icon("reload")
+        self._icon_stop = make_icon("stop")
 
         self._profile = QWebEngineProfile.defaultProfile()
         self._view = QWebEngineView(self)
         self._view.setPage(BrowserPage(self._profile, self._view))
 
         self._address = QLineEdit(self)
+        self._address.setObjectName("addressBar")
         self._address.setPlaceholderText("Search or enter address")
         self._address.setClearButtonEnabled(True)
         self._address.returnPressed.connect(self.navigate_from_address)
 
-        self._back = self._tool_button("←", "Back", self._view.back)
-        self._forward = self._tool_button("→", "Forward", self._view.forward)
-        self._reload = self._tool_button("↻", "Reload", self._view.reload)
-        self._home = self._tool_button("⌂", "Home", self.go_home)
-        self._stop = self._tool_button("✕", "Stop", self._view.stop)
+        self._back = self._nav_button("back", "Back", self._view.back)
+        self._forward = self._nav_button("forward", "Forward", self._view.forward)
+        self._reload_stop = self._nav_button("reload", "Reload", self._on_reload_stop)
+        self._home = self._nav_button("home", "Home", self.go_home)
 
-        nav = QHBoxLayout()
-        nav.setContentsMargins(8, 8, 8, 8)
-        nav.setSpacing(6)
-        for widget in (self._back, self._forward, self._reload, self._home, self._stop):
-            nav.addWidget(widget)
-        nav.addWidget(self._address, stretch=1)
+        nav_row = QHBoxLayout()
+        nav_row.setContentsMargins(10, 8, 12, 8)
+        nav_row.setSpacing(4)
+        for widget in (self._back, self._forward, self._reload_stop, self._home):
+            nav_row.addWidget(widget)
+        nav_row.addSpacing(6)
+        nav_row.addWidget(self._address, stretch=1)
+
+        nav_bar = QWidget(self)
+        nav_bar.setObjectName("navBar")
+        nav_bar.setLayout(nav_row)
 
         self._progress = QProgressBar(self)
-        self._progress.setFixedHeight(3)
+        self._progress.setObjectName("loadProgress")
+        self._progress.setFixedHeight(2)
         self._progress.setTextVisible(False)
         self._progress.setRange(0, 100)
         self._progress.setValue(0)
@@ -79,7 +93,7 @@ class BrowserWindow(QMainWindow):
         root = QVBoxLayout()
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
-        root.addLayout(nav)
+        root.addWidget(nav_bar)
         root.addWidget(self._progress)
         root.addWidget(self._view, stretch=1)
 
@@ -94,14 +108,19 @@ class BrowserWindow(QMainWindow):
 
         self._wire_signals()
         self._add_shortcuts()
+        self._set_reload_mode()
         self.go_home()
 
-    def _tool_button(self, text: str, tip: str, slot) -> QToolButton:
+    def _nav_button(self, icon_name: str, tip: str, slot) -> QToolButton:
         button = QToolButton(self)
-        button.setText(text)
-        button.setToolTip(tip)
-        button.setAutoRaise(True)
+        button.setObjectName("navButton")
+        button.setIcon(make_icon(icon_name))
+        button.setIconSize(QSize(18, 18))
         button.setFixedSize(34, 34)
+        button.setToolTip(tip)
+        button.setCursor(Qt.CursorShape.PointingHandCursor)
+        button.setAutoRaise(True)
+        button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         button.clicked.connect(slot)
         return button
 
@@ -123,6 +142,7 @@ class BrowserWindow(QMainWindow):
             (QKeySequence.StandardKey.Back, self._view.back),
             (QKeySequence.StandardKey.Forward, self._view.forward),
             (QKeySequence.StandardKey.Refresh, self._view.reload),
+            (QKeySequence(Qt.Key.Key_Escape), self._stop_if_loading),
             (QKeySequence("Ctrl+L"), self._focus_address),
             (QKeySequence("Alt+Home"), self.go_home),
             (QKeySequence.StandardKey.Quit, self.close),
@@ -131,6 +151,26 @@ class BrowserWindow(QMainWindow):
             action.setShortcut(sequence)
             action.triggered.connect(slot)
             self.addAction(action)
+
+    def _set_reload_mode(self) -> None:
+        self._reload_stop.setIcon(self._icon_reload)
+        self._reload_stop.setToolTip("Reload")
+
+    def _set_stop_mode(self) -> None:
+        self._reload_stop.setIcon(self._icon_stop)
+        self._reload_stop.setToolTip("Stop")
+
+    @Slot()
+    def _on_reload_stop(self) -> None:
+        if self._loading:
+            self._view.stop()
+        else:
+            self._view.reload()
+
+    @Slot()
+    def _stop_if_loading(self) -> None:
+        if self._loading:
+            self._view.stop()
 
     @Slot()
     def _focus_address(self) -> None:
@@ -175,6 +215,8 @@ class BrowserWindow(QMainWindow):
 
     @Slot()
     def _on_load_started(self) -> None:
+        self._loading = True
+        self._set_stop_mode()
         self._progress.setValue(0)
         self._progress.show()
         self._status_label.setText("Loading…")
@@ -185,6 +227,8 @@ class BrowserWindow(QMainWindow):
 
     @Slot(bool)
     def _on_load_finished(self, ok: bool) -> None:
+        self._loading = False
+        self._set_reload_mode()
         self._progress.hide()
         self._status_label.setText("Ready" if ok else "Failed to load page")
         self._update_nav_buttons()

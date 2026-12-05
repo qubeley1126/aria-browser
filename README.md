@@ -14,8 +14,9 @@ Trade-offs: the app is heavier than a pure web toy (Qt + Chromium), and packagin
 
 ## Features
 
+- Soft circular stroke icons for back, forward, home
+- Reload / stop swap on one button while pages load
 - Address bar with URL / search (DuckDuckGo)
-- Back, forward, reload, home, stop
 - Fullscreen video support
 - Local home page with sample audio and video players
 
