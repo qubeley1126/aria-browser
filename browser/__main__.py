@@ -15,8 +15,8 @@ def main() -> int:
     QCoreApplication.setAttribute(Qt.ApplicationAttribute.AA_ShareOpenGLContexts)
 
     app = QApplication(sys.argv)
-    app.setApplicationName("Media Browser")
-    app.setOrganizationName("MediaBrowser")
+    app.setApplicationName("Aria")
+    app.setOrganizationName("Aria")
 
     window = BrowserWindow()
     window.show()

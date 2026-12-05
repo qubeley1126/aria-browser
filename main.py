@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Launch the Media Browser desktop app."""
+"""Launch the Aria desktop browser."""
 
 from browser.__main__ import main
 

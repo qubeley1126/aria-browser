@@ -1,4 +1,4 @@
-# Media Browser
+# Aria
 
 A small desktop browser built with **Python** and **PySide6** (Qt WebEngine). It embeds Chromium, so HTML5 audio and video on web pages play the same way they do in Chrome.
 

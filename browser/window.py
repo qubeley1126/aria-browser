@@ -44,7 +44,7 @@ class BrowserPage(QWebEnginePage):
 class BrowserWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("Media Browser")
+        self.setWindowTitle("Aria")
         self.resize(1180, 780)
 
         self._profile = QWebEngineProfile.defaultProfile()
@@ -171,7 +171,7 @@ class BrowserWindow(QMainWindow):
 
     @Slot(str)
     def _on_title_changed(self, title: str) -> None:
-        self.setWindowTitle(f"{title} — Media Browser" if title else "Media Browser")
+        self.setWindowTitle(f"{title} — Aria" if title else "Aria")
 
     @Slot()
     def _on_load_started(self) -> None:
