@@ -31,10 +31,18 @@ Trade-offs: the app is heavier than a pure web toy (Qt + Chromium), and packagin
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -U pip
 pip install -r requirements.txt
 ```
 
 ## Run
+
+```bash
+./run.sh          # macOS / Linux
+run.bat           # Windows
+```
+
+Or with the venv activated:
 
 ```bash
 python main.py
@@ -44,6 +52,18 @@ python -m browser
 
 Open the home page and press play on the sample video/audio, or type a site like `youtube.com` in the address bar.
 
+## Troubleshooting
+
+### `ModuleNotFoundError: No module named '_distutils_hack'`
+
+This comes from a leftover setuptools file (`distutils-precedence.pth`) without a working `setuptools` install. Fix it with:
+
+```bash
+pip install -U setuptools
+```
+
+Then reinstall app deps (`pip install -r requirements.txt`) or start via `./run.sh` / `run.bat`, which set `SETUPTOOLS_USE_DISTUTILS=stdlib` so the broken hook is skipped.
+
 ## Project layout
 
 ```
@@ -51,6 +71,9 @@ browser/
   __main__.py   # app entry
   window.py     # main window + WebEngine view
   home.html     # local media demo start page
+  icons.py      # toolbar SVG icons
+  chrome.qss    # window chrome styles
 main.py
+run.sh / run.bat
 requirements.txt
 ```
