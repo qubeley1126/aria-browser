@@ -1,0 +1,55 @@
+# Media Browser
+
+A small desktop browser built with **Python** and **PySide6** (Qt WebEngine). It embeds Chromium, so HTML5 audio and video on web pages play the same way they do in Chrome.
+
+## Why Python?
+
+Python is a good fit for a simple custom browser:
+
+- **Qt WebEngine** gives you a real Chromium engine (JS, CSS, media codecs, fullscreen video).
+- The UI (address bar, navigation) is quick to write in PySide6.
+- You stay in one language for window chrome and page loading.
+
+Trade-offs: the app is heavier than a pure web toy (Qt + Chromium), and packaging for end users needs tools like PyInstaller. For learning or a personal tool, Python is fine. For a product-grade browser, Electron/Tauri or Chromium itself are more common.
+
+## Features
+
+- Address bar with URL / search (DuckDuckGo)
+- Back, forward, reload, home, stop
+- Fullscreen video support
+- Local home page with sample audio and video players
+
+## Requirements
+
+- Python 3.10+
+- A desktop display (Linux, macOS, or Windows)
+- On Linux, typical Qt/WebEngine packages (OpenGL, NSS, ALSA/Pulse)
+
+## Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Run
+
+```bash
+python main.py
+# or
+python -m browser
+```
+
+Open the home page and press play on the sample video/audio, or type a site like `youtube.com` in the address bar.
+
+## Project layout
+
+```
+browser/
+  __main__.py   # app entry
+  window.py     # main window + WebEngine view
+  home.html     # local media demo start page
+main.py
+requirements.txt
+```

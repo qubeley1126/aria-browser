@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Media Browser</title>
+    <style>
+      :root {
+        --ink: #1a1f2e;
+        --muted: #5b6478;
+        --paper: #f7f4ef;
+        --accent: #0f766e;
+        --accent-soft: #ccfbf1;
+        --line: #d8d2c8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse 80% 50% at 10% 0%, #dbeafe 0%, transparent 55%),
+          radial-gradient(ellipse 70% 45% at 90% 10%, #ccfbf1 0%, transparent 50%),
+          linear-gradient(180deg, #eef2f7 0%, var(--paper) 45%, #ebe6dc 100%);
+      }
+
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 3.5rem 1.5rem 4rem;
+      }
+
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(2rem, 5vw, 2.75rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .lead {
+        margin: 0 0 2.5rem;
+        max-width: 36rem;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.55;
+      }
+
+      section {
+        margin-bottom: 2.25rem;
+      }
+
+      h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.05rem;
+        font-weight: 650;
+      }
+
+      .stage {
+        padding: 1rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(8px);
+      }
+
+      video,
+      audio {
+        display: block;
+        width: 100%;
+      }
+
+      video {
+        border-radius: 8px;
+        background: #0f172a;
+        aspect-ratio: 16 / 9;
+      }
+
+      .hint {
+        margin: 0.75rem 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.55rem 0.9rem;
+        border-radius: 8px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 0.92rem;
+        text-decoration: none;
+      }
+
+      a:hover {
+        filter: brightness(0.97);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Media Browser</h1>
+      <p class="lead">
+        A small Chromium-based window for the open web. Use the address bar above
+        to visit any site, or try the samples below — HTML5 audio and video play
+        here the same way they do in Chrome.
+      </p>
+
+      <section>
+        <h2>Sample video</h2>
+        <div class="stage">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.jpg"
+            src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm"
+          >
+            Your browser does not support HTML5 video.
+          </video>
+          <p class="hint">Public MDN sample (WebM). Press play to confirm video works.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Sample audio</h2>
+        <div class="stage">
+          <audio
+            controls
+            preload="metadata"
+            src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
+          >
+            Your browser does not support HTML5 audio.
+          </audio>
+          <p class="hint">Public MDN sample (MP3). Press play to confirm audio works.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Try these sites</h2>
+        <div class="links">
+          <a href="https://www.youtube.com">YouTube</a>
+          <a href="https://vimeo.com">Vimeo</a>
+          <a href="https://music.youtube.com">YouTube Music</a>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video"
+            >MDN &lt;video&gt;</a
+          >
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
