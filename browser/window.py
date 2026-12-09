@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from PySide6.QtCore import QSize, QUrl, Qt, Slot
-from PySide6.QtGui import QAction, QKeySequence
+from PySide6.QtGui import QAction, QFont, QKeySequence
 from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile, QWebEngineSettings
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import (
@@ -63,6 +63,7 @@ class BrowserWindow(QMainWindow):
         self._address.setObjectName("addressBar")
         self._address.setPlaceholderText("Search or enter address")
         self._address.setClearButtonEnabled(True)
+        self._address.setFont(QFont("Manrope", 11))
         self._address.returnPressed.connect(self.navigate_from_address)
 
         self._back = self._nav_button("back", "Back", self._view.back)

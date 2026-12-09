@@ -14,11 +14,12 @@ Trade-offs: the app is heavier than a pure web toy (Qt + Chromium), and packagin
 
 ## Features
 
+- **Resonance** theme — cool mist chrome, Syne + Manrope type, jade/coral accents
 - Soft circular stroke icons for back, forward, home
 - Reload / stop swap on one button while pages load
 - Address bar with URL / search (DuckDuckGo)
 - Fullscreen video support
-- Local home page with sample audio and video players
+- Atmospheric start page with HTML5 audio/video samples
 
 ## Requirements
 
@@ -70,9 +71,11 @@ Then reinstall app deps (`pip install -r requirements.txt`) or start via `./run.
 browser/
   __main__.py   # app entry
   window.py     # main window + WebEngine view
-  home.html     # local media demo start page
+  home.html     # atmospheric start page
+  theme.py      # Resonance color tokens + fonts
   icons.py      # toolbar SVG icons
   chrome.qss    # window chrome styles
+  fonts/        # Syne + Manrope (OFL)
 main.py
 run.sh / run.bat
 requirements.txt

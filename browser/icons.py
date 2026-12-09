@@ -6,7 +6,9 @@ from PySide6.QtCore import QByteArray, QSize, Qt
 from PySide6.QtGui import QIcon, QPainter, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 
-# 24×24 lucide-style strokes; fill color via {{color}}.
+from browser.theme import DISABLED, INK, MUTED
+
+# 24×24 lucide-style strokes; fill color via {color}.
 _SVG = {
     "back": """
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -43,10 +45,6 @@ _SVG = {
 """,
 }
 
-INK = "#1a1f2e"
-MUTED = "#5b6478"
-DISABLED = "#a8b0c0"
-
 
 def make_icon(name: str, color: str = MUTED, size: int = 18) -> QIcon:
     """Render a named stroke icon as a QIcon."""
@@ -73,7 +71,6 @@ def make_icon(name: str, color: str = MUTED, size: int = 18) -> QIcon:
     painter.end()
     icon.addPixmap(disabled, QIcon.Mode.Disabled, QIcon.State.Off)
 
-    # Slightly darker stroke on active/hover via Active mode.
     active = QPixmap(QSize(size, size))
     active.fill(Qt.GlobalColor.transparent)
     active_data = QByteArray(template.format(color=INK).encode("utf-8"))

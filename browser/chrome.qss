@@ -1,8 +1,17 @@
-/* Aria navigation chrome — soft circular icons + quiet address field */
+/* Aria Resonance — cool mist chrome with jade + coral signal */
+
+QMainWindow {
+    background: #eef3f6;
+}
 
 QWidget#navBar {
-    background: #f3efe8;
-    border-bottom: 1px solid #d8d2c8;
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 #e4eef5,
+        stop:0.55 #eaf3f0,
+        stop:1 #e7eef4
+    );
+    border-bottom: 1px solid #c5d0da;
 }
 
 QToolButton#navButton {
@@ -11,15 +20,15 @@ QToolButton#navButton {
     border-radius: 17px;
     padding: 0;
     margin: 0;
-    color: #5b6478;
+    color: #5a6b78;
 }
 
 QToolButton#navButton:hover:!disabled {
-    background: #ccfbf1;
+    background: #c6ebe3;
 }
 
 QToolButton#navButton:pressed:!disabled {
-    background: #99f6e4;
+    background: #9ad4c8;
 }
 
 QToolButton#navButton:disabled {
@@ -31,17 +40,18 @@ QToolButton#navButton:focus {
 }
 
 QLineEdit#addressBar {
-    background: #faf8f4;
-    border: 1px solid #d8d2c8;
-    border-radius: 18px;
-    padding: 7px 14px;
-    color: #1a1f2e;
-    selection-background-color: #99f6e4;
-    selection-color: #1a1f2e;
+    background: #f7fafc;
+    border: 1px solid #c5d0da;
+    border-radius: 20px;
+    padding: 8px 16px;
+    color: #14212b;
+    font-size: 13px;
+    selection-background-color: #c6ebe3;
+    selection-color: #14212b;
 }
 
 QLineEdit#addressBar:focus {
-    border: 1px solid #0f766e;
+    border: 1px solid #0e7c6b;
     background: #ffffff;
 }
 
@@ -51,11 +61,20 @@ QProgressBar#loadProgress {
 }
 
 QProgressBar#loadProgress::chunk {
-    background: #0f766e;
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #0e7c6b,
+        stop:1 #ff5a3d
+    );
 }
 
 QStatusBar {
-    background: #f3efe8;
-    border-top: 1px solid #d8d2c8;
-    color: #5b6478;
+    background: #e4eef5;
+    border-top: 1px solid #c5d0da;
+    color: #5a6b78;
+}
+
+QStatusBar QLabel {
+    color: #5a6b78;
+    padding-left: 6px;
 }

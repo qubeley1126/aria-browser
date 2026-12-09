@@ -5,67 +5,235 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Aria</title>
     <style>
+      @font-face {
+        font-family: "Syne";
+        src: url("fonts/Syne-Variable.ttf") format("truetype");
+        font-weight: 400 800;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Manrope";
+        src: url("fonts/Manrope-Variable.ttf") format("truetype");
+        font-weight: 400 800;
+        font-style: normal;
+        font-display: swap;
+      }
+
       :root {
-        --ink: #1a1f2e;
-        --muted: #5b6478;
-        --paper: #f7f4ef;
-        --accent: #0f766e;
-        --accent-soft: #ccfbf1;
-        --line: #d8d2c8;
+        --ink: #14212b;
+        --muted: #5a6b78;
+        --mist: #dfe8ef;
+        --paper: #eef3f6;
+        --jade: #0e7c6b;
+        --jade-soft: #c6ebe3;
+        --coral: #ff5a3d;
+        --line: #c5d0da;
       }
 
       * {
         box-sizing: border-box;
       }
 
+      html,
       body {
         margin: 0;
-        min-height: 100vh;
-        font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: "Manrope", "Segoe UI", sans-serif;
         color: var(--ink);
+        background: var(--paper);
+        overflow-x: hidden;
+      }
+
+      /* Full-bleed atmospheric field */
+      .sky {
+        position: relative;
+        min-height: 100vh;
+        isolation: isolate;
         background:
-          radial-gradient(ellipse 80% 50% at 10% 0%, #dbeafe 0%, transparent 55%),
-          radial-gradient(ellipse 70% 45% at 90% 10%, #ccfbf1 0%, transparent 50%),
-          linear-gradient(180deg, #eef2f7 0%, var(--paper) 45%, #ebe6dc 100%);
+          radial-gradient(ellipse 90% 70% at 18% -10%, #b7d7ef 0%, transparent 58%),
+          radial-gradient(ellipse 70% 55% at 92% 8%, #9ad4c8 0%, transparent 52%),
+          radial-gradient(ellipse 55% 40% at 70% 85%, rgba(255, 90, 61, 0.18) 0%, transparent 60%),
+          linear-gradient(165deg, #d7e5f0 0%, #e8f1f4 42%, #e6efe9 100%);
       }
 
-      main {
-        max-width: 760px;
+      .sky::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.35;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+        mix-blend-mode: soft-light;
+        animation: grain 8s steps(6) infinite;
+      }
+
+      .wave {
+        position: absolute;
+        inset: 8% -5% auto;
+        height: min(58vh, 520px);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .wave path {
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .wave .a {
+        stroke: rgba(14, 124, 107, 0.45);
+        stroke-width: 2.5;
+        animation: drift 7s ease-in-out infinite;
+      }
+
+      .wave .b {
+        stroke: rgba(255, 90, 61, 0.35);
+        stroke-width: 2;
+        animation: drift 9s ease-in-out infinite reverse;
+      }
+
+      .wave .c {
+        stroke: rgba(20, 33, 43, 0.12);
+        stroke-width: 1.5;
+        animation: drift 11s ease-in-out infinite;
+      }
+
+      .hero {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 100vh;
+        max-width: 920px;
         margin: 0 auto;
-        padding: 3.5rem 1.5rem 4rem;
+        padding: clamp(4rem, 12vh, 7rem) 1.5rem 3.5rem;
       }
 
-      h1 {
-        margin: 0 0 0.5rem;
-        font-size: clamp(2rem, 5vw, 2.75rem);
+      .brand {
+        margin: 0;
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(4.5rem, 16vw, 9.5rem);
+        line-height: 0.88;
+        letter-spacing: -0.06em;
+        color: var(--ink);
+        animation: rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .brand span {
+        background: linear-gradient(120deg, var(--ink) 40%, var(--jade) 72%, var(--coral) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .tag {
+        margin: 1.1rem 0 0;
+        max-width: 28rem;
+        font-size: clamp(1.08rem, 2.2vw, 1.28rem);
+        line-height: 1.45;
+        font-weight: 560;
+        color: #3d4f5c;
+        animation: rise 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+      }
+
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.75rem;
+        animation: rise 900ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+      }
+
+      .cta a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.7rem 1.05rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+      }
+
+      .cta a.primary {
+        background: var(--ink);
+        color: #f4f8fb;
+      }
+
+      .cta a.primary:hover {
+        background: var(--jade);
+        transform: translateY(-1px);
+      }
+
+      .cta a.ghost {
+        background: rgba(255, 255, 255, 0.45);
+        color: var(--ink);
+        border: 1px solid rgba(20, 33, 43, 0.12);
+        backdrop-filter: blur(8px);
+      }
+
+      .cta a.ghost:hover {
+        background: rgba(255, 255, 255, 0.75);
+        transform: translateY(-1px);
+      }
+
+      .studio {
+        position: relative;
+        z-index: 1;
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 0 1.5rem 5rem;
+      }
+
+      .studio h2 {
+        margin: 0 0 0.4rem;
+        font-family: "Syne", sans-serif;
+        font-size: 1.35rem;
         font-weight: 700;
         letter-spacing: -0.03em;
       }
 
-      .lead {
-        margin: 0 0 2.5rem;
-        max-width: 36rem;
+      .studio .lead {
+        margin: 0 0 1.75rem;
         color: var(--muted);
-        font-size: 1.05rem;
+        max-width: 36rem;
         line-height: 1.55;
       }
 
-      section {
-        margin-bottom: 2.25rem;
+      .media-grid {
+        display: grid;
+        gap: 1.75rem;
       }
 
-      h2 {
-        margin: 0 0 0.75rem;
-        font-size: 1.05rem;
-        font-weight: 650;
+      @media (min-width: 760px) {
+        .media-grid {
+          grid-template-columns: 1.4fr 1fr;
+          align-items: start;
+        }
       }
 
-      .stage {
-        padding: 1rem;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.72);
-        backdrop-filter: blur(8px);
+      .panel {
+        padding: 0;
+        border: none;
+        background: transparent;
+      }
+
+      .panel h3 {
+        margin: 0 0 0.65rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
       }
 
       video,
@@ -75,90 +243,184 @@
       }
 
       video {
-        border-radius: 8px;
+        border-radius: 4px 18px 18px 18px;
         background: #0f172a;
         aspect-ratio: 16 / 9;
+        box-shadow: 0 18px 40px rgba(20, 33, 43, 0.12);
+      }
+
+      audio {
+        border-radius: 10px;
+        filter: saturate(0.9);
       }
 
       .hint {
-        margin: 0.75rem 0 0;
+        margin: 0.7rem 0 0;
         color: var(--muted);
-        font-size: 0.9rem;
+        font-size: 0.88rem;
+      }
+
+      .destinations {
+        margin-top: 2.5rem;
+        padding-top: 1.75rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .destinations h3 {
+        margin: 0 0 0.85rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
       }
 
       .links {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.65rem;
+        gap: 0.55rem;
       }
 
-      a {
+      .links a {
         display: inline-flex;
-        align-items: center;
-        padding: 0.55rem 0.9rem;
+        padding: 0.5rem 0.85rem;
         border-radius: 8px;
-        background: var(--accent-soft);
-        color: var(--accent);
-        font-weight: 600;
-        font-size: 0.92rem;
+        background: rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(20, 33, 43, 0.1);
+        color: var(--jade);
+        font-weight: 700;
+        font-size: 0.9rem;
         text-decoration: none;
+        transition: background 160ms ease, color 160ms ease;
       }
 
-      a:hover {
-        filter: brightness(0.97);
+      .links a:hover {
+        background: var(--jade-soft);
+        color: var(--ink);
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes drift {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scaleY(1);
+        }
+        50% {
+          transform: translate3d(1.5%, -2%, 0) scaleY(1.05);
+        }
+      }
+
+      @keyframes grain {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        20% {
+          transform: translate(-1%, 1%);
+        }
+        40% {
+          transform: translate(1%, -1%);
+        }
+        60% {
+          transform: translate(-1%, -1%);
+        }
+        80% {
+          transform: translate(1%, 1%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before {
+          animation: none !important;
+          transition: none !important;
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Aria</h1>
-      <p class="lead">
-        A small Chromium-based browser for the open web. Use the address bar above
-        to visit any site, or try the samples below — HTML5 audio and video play
-        here the same way they do in Chrome.
-      </p>
+    <div class="sky">
+      <svg class="wave" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          class="a"
+          d="M0 220 C 120 120, 220 320, 340 210 S 560 90, 700 200 S 940 330, 1200 180"
+        />
+        <path
+          class="b"
+          d="M0 250 C 140 180, 240 300, 380 230 S 620 140, 760 240 S 980 300, 1200 210"
+        />
+        <path
+          class="c"
+          d="M0 280 C 160 240, 260 310, 400 270 S 640 200, 800 275 S 1000 320, 1200 250"
+        />
+      </svg>
 
-      <section>
-        <h2>Sample video</h2>
-        <div class="stage">
-          <video
-            controls
-            playsinline
-            preload="metadata"
-            poster="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.jpg"
-            src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm"
-          >
-            Your browser does not support HTML5 video.
-          </video>
-          <p class="hint">Public MDN sample (WebM). Press play to confirm video works.</p>
+      <header class="hero">
+        <h1 class="brand">Aria<span>.</span></h1>
+        <p class="tag">Listen to the open web — audio and video play here like they do in Chrome.</p>
+        <div class="cta">
+          <a class="primary" href="#studio">Try a sample</a>
+          <a class="ghost" href="https://www.youtube.com">Open YouTube</a>
+        </div>
+      </header>
+
+      <section class="studio" id="studio">
+        <h2>Listening room</h2>
+        <p class="lead">
+          Press play on the samples, or type any address above. Aria is a small Chromium window
+          tuned for media.
+        </p>
+
+        <div class="media-grid">
+          <div class="panel">
+            <h3>Video</h3>
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.jpg"
+              src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm"
+            >
+              Your browser does not support HTML5 video.
+            </video>
+            <p class="hint">MDN flower sample · WebM</p>
+          </div>
+
+          <div class="panel">
+            <h3>Audio</h3>
+            <audio
+              controls
+              preload="metadata"
+              src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
+            >
+              Your browser does not support HTML5 audio.
+            </audio>
+            <p class="hint">MDN roar sample · MP3</p>
+
+            <div class="destinations">
+              <h3>Destinations</h3>
+              <div class="links">
+                <a href="https://www.youtube.com">YouTube</a>
+                <a href="https://vimeo.com">Vimeo</a>
+                <a href="https://music.youtube.com">YouTube Music</a>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video"
+                  >MDN video</a
+                >
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-
-      <section>
-        <h2>Sample audio</h2>
-        <div class="stage">
-          <audio
-            controls
-            preload="metadata"
-            src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
-          >
-            Your browser does not support HTML5 audio.
-          </audio>
-          <p class="hint">Public MDN sample (MP3). Press play to confirm audio works.</p>
-        </div>
-      </section>
-
-      <section>
-        <h2>Try these sites</h2>
-        <div class="links">
-          <a href="https://www.youtube.com">YouTube</a>
-          <a href="https://vimeo.com">Vimeo</a>
-          <a href="https://music.youtube.com">YouTube Music</a>
-          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video"
-            >MDN &lt;video&gt;</a
-          >
-        </div>
-      </section>
-    </main>
+    </div>
   </body>
 </html>
